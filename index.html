@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PWA: Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- PWA: Theme colors -->
+  <meta name="theme-color" content="#080808">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- PWA: iOS / Apple -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Recuperação LP">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- PWA: Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>Plano de Recuperação — Coxa + Virilha</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #222222;
+  --border2: #2e2e2e;
+  --text: #e8e8e8;
+  --muted: #555;
+  --muted2: #888;
+  --red: #f44336;
+  --orange: #FF9800;
+  --yellow: #FFD600;
+  --green: #00C851;
+  --blue: #4a9eff;
+  --purple: #c084fc;
+  --phase1: #f44336;
+  --phase2: #FF9800;
+  --phase3: #FFD600;
+  --phase4: #00C851;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* HEADER */
+.masthead {
+  border-bottom: 2px solid var(--border2);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+}
+
+.masthead-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 7vw, 66px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.h1-a { color: var(--text); }
+.h1-b { color: var(--red); }
+.h1-c {
+  font-size: 0.38em;
+  color: var(--muted2);
+  font-weight: 400;
+  letter-spacing: 3px;
+  display: block;
+  margin-top: 10px;
+}
+
+.header-bottom {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.stat-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  color: var(--muted2);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.stat-pill.red { border-color: rgba(244,67,54,0.4); color: var(--red); }
+.stat-pill.green { border-color: rgba(0,200,81,0.4); color: var(--green); }
+
+/* ALERT */
+.alert {
+  background: rgba(244,67,54,0.06);
+  border: 1px solid rgba(244,67,54,0.25);
+  border-left: 3px solid var(--red);
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+.alert strong { color: var(--red); }
+
+/* TIMELINE OVERVIEW */
+.overview-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.ov-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.ov-item:hover { transform: translateY(-2px); }
+
+.ov-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.ov-item.p1::after { background: var(--phase1); }
+.ov-item.p2::after { background: var(--phase2); }
+.ov-item.p3::after { background: var(--phase3); }
+.ov-item.p4::after { background: var(--phase4); }
+
+.ov-item.p1:hover { border-color: var(--phase1); }
+.ov-item.p2:hover { border-color: var(--phase2); }
+.ov-item.p3:hover { border-color: var(--phase3); }
+.ov-item.p4:hover { border-color: var(--phase4); }
+
+.ov-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.ov-item.p1 .ov-num { color: var(--phase1); }
+.ov-item.p2 .ov-num { color: var(--phase2); }
+.ov-item.p3 .ov-num { color: var(--phase3); }
+.ov-item.p4 .ov-num { color: var(--phase4); }
+
+.ov-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.ov-days {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* SECTION HEAD */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 16px;
+}
+
+.section-head h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border2);
+}
+
+.sn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  letter-spacing: 2px;
+}
+
+/* PHASE BLOCK */
+.phase-block {
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  background: var(--surface);
+}
+
+.phase-bar {
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+  user-select: none;
+  min-height: 70px;
+}
+
+.phase-accent { width: 5px; flex-shrink: 0; }
+.p1 .phase-accent { background: var(--phase1); }
+.p2 .phase-accent { background: var(--phase2); }
+.p3 .phase-accent { background: var(--phase3); }
+.p4 .phase-accent { background: var(--phase4); }
+
+.phase-content {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phase-left { display: flex; align-items: center; gap: 16px; }
+
+.phase-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  min-width: 42px;
+}
+
+.p1 .phase-num { color: var(--phase1); }
+.p2 .phase-num { color: var(--phase2); }
+.p3 .phase-num { color: var(--phase3); }
+.p4 .phase-num { color: var(--phase4); }
+
+.phase-info {}
+
+.phase-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.p1 .phase-name { color: var(--phase1); }
+.p2 .phase-name { color: var(--phase2); }
+.p3 .phase-name { color: var(--phase3); }
+.p4 .phase-name { color: var(--phase4); }
+
+.phase-sub {
+  font-size: 11px;
+  color: var(--muted2);
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.phase-right { display: flex; align-items: center; gap: 12px; }
+
+.phase-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.p1 .phase-badge { color: var(--phase1); border-color: var(--phase1); }
+.p2 .phase-badge { color: var(--phase2); border-color: var(--phase2); }
+.p3 .phase-badge { color: var(--phase3); border-color: var(--phase3); }
+.p4 .phase-badge { color: var(--phase4); border-color: var(--phase4); }
+
+.phase-arrow {
+  color: var(--muted);
+  font-size: 16px;
+  transition: transform 0.25s;
+}
+
+.phase-block.open .phase-arrow { transform: rotate(180deg); }
+
+.phase-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 18px 20px 20px;
+}
+
+.phase-block.open .phase-body { display: block; }
+
+/* OBJECTIVE BOX */
+.obj-box {
+  background: var(--surface2);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-left: 3px solid;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.p1 .obj-box { border-color: var(--phase1); }
+.p2 .obj-box { border-color: var(--phase2); }
+.p3 .obj-box { border-color: var(--phase3); }
+.p4 .obj-box { border-color: var(--phase4); }
+
+.obj-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.p1 .obj-label { color: var(--phase1); }
+.p2 .obj-label { color: var(--phase2); }
+.p3 .obj-label { color: var(--phase3); }
+.p4 .obj-label { color: var(--phase4); }
+
+/* EX TABLE */
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.ex-table tr { border-bottom: 1px solid var(--border); }
+.ex-table tr:last-child { border-bottom: none; }
+
+.ex-table td {
+  padding: 8px 0;
+  vertical-align: top;
+}
+
+.ex-name {
+  font-weight: 600;
+  font-size: 13px;
+  padding-right: 12px;
+}
+
+.ex-detail {
+  font-size: 11px;
+  color: var(--muted2);
+  line-height: 1.5;
+  padding-right: 12px;
+}
+
+.ex-sets {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--orange);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* SIGNAL BOX */
+.signal-box {
+  background: rgba(0,200,81,0.05);
+  border: 1px solid rgba(0,200,81,0.2);
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+
+.signal-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--green);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.signal-text {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+
+/* BLOCK HEADER */
+.block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.block-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.block-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+/* RULES */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rule-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  position: relative;
+  overflow: hidden;
+}
+
+.rule-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--red);
+  opacity: 0.5;
+}
+
+.rule-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--border2);
+  line-height: 1;
+}
+
+.rule-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  color: var(--red);
+}
+
+.rule-desc {
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+/* WEEK SUMMARY */
+.week-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 24px 0;
+}
+
+.ws-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.ws-week {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.ws-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.ws-item.w1 .ws-label { color: var(--phase1); }
+.ws-item.w2 .ws-label { color: var(--phase2); }
+.ws-item.w3 .ws-label { color: var(--phase3); }
+.ws-item.w4 .ws-label { color: var(--phase4); }
+.ws-item.w5 .ws-label { color: var(--green); }
+
+.ws-sub {
+  font-size: 10px;
+  color: var(--muted2);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* QUOTE */
+.big-quote {
+  border: 1px solid var(--border2);
+  padding: 24px 28px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.bq-mark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--border2);
+  line-height: 0.6;
+  position: absolute;
+  top: 16px; left: 16px;
+}
+
+.bq-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding-left: 24px;
+  color: var(--text);
+}
+
+.bq-source {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 8px;
+  padding-left: 24px;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+.footer-bar {
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .overview-bar { grid-template-columns: repeat(2, 1fr); }
+  .week-summary { grid-template-columns: repeat(3, 1fr); }
+  .phase-num { font-size: 36px; }
+  .phase-name { font-size: 17px; }
+  .phase-badge { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="masthead">
+  <div class="masthead-tag">🩹 Protocolo de recuperação · LP · Lateral direito</div>
+  <h1>
+    <div class="h1-a">PLANO DE</div>
+    <div class="h1-b">RECUPERAÇÃO</div>
+    <span class="h1-c">Coxa direita + Virilha esquerda · Lesão recorrente</span>
+  </h1>
+  <div class="header-bottom">
+    <span class="stat-pill red">LESÃO RECORRENTE</span>
+    <span class="stat-pill">5 SEMANAS</span>
+    <span class="stat-pill">4 FASES</span>
+    <span class="stat-pill green">RETORNO SEGURO</span>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div class="alert">
+  <strong>Por que voltou:</strong> na primeira lesão, voltou ao treino antes do músculo recuperar força real — apenas esperou a dor passar. Treino inconsistente + acúmulo de fadiga + sono ruim + jogo = recaída inevitável. Esse plano resolve a causa raiz, não só o sintoma.
+</div>
+
+<!-- OVERVIEW -->
+<div class="overview-bar">
+  <div class="ov-item p1" onclick="openPhase('phase1')">
+    <div class="ov-num">1</div>
+    <div class="ov-label">Proteção</div>
+    <div class="ov-days">Dias 1–5</div>
+  </div>
+  <div class="ov-item p2" onclick="openPhase('phase2')">
+    <div class="ov-num">2</div>
+    <div class="ov-label">Mobilidade</div>
+    <div class="ov-days">Dias 6–12</div>
+  </div>
+  <div class="ov-item p3" onclick="openPhase('phase3')">
+    <div class="ov-num">3</div>
+    <div class="ov-label">Força</div>
+    <div class="ov-days">Dias 13–21</div>
+  </div>
+  <div class="ov-item p4" onclick="openPhase('phase4')">
+    <div class="ov-num">4</div>
+    <div class="ov-label">Retorno</div>
+    <div class="ov-days">Dias 22–28</div>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase-block p1 open" id="phase1">
+  <div class="phase-bar" onclick="togglePhase('phase1')">
+    <div class="phase-accent"></div>
+    <div class="phase-content">
+      <div class="phase-left">
+        <div class="phase-num">1</div>
+        <div class="phase-info">
+          <div class="phase-name">Proteção e Controle da Inflamação</div>
+          <div class="phase-sub">Dias 1–5 · Sem impacto · Repouso ativo</div>
+        </div>
+      </div>
+      <div class="phase-right">
+        <span class="phase-badge">Crítica</span>
+        <span class="phase-arrow">▾</span>
+      </div>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="obj-box">
+      <div class="obj-label">Objetivo</div>
+      Parar o dano, deixar o corpo iniciar o reparo sem interferência. Inflamação é parte do processo de cura — não interrompa ela com treino.
+    </div>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--red)"></div>
+      <div class="block-title" style="color:var(--red)">Protocolo diário · Dias 1 a 5</div>
+    </div>
+    <table class="ex-table">
+      <tr>
+        <td>
+          <div class="ex-name">Gelo nas duas regiões lesionadas</div>
+          <div class="ex-detail">15 minutos, 3 vezes ao dia. Nunca direto na pele — coloca um pano. Sem calor ainda. Sem massagem.</div>
+        </td>
+        <td class="ex-sets">3x 15 min</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="ex-name">Caminhada normal do dia a dia</div>
+          <div class="ex-detail">Ritmo tranquilo, só o deslocamento comum. Nada além disso. Sem corrida, sem treino.</div>
+        </td>
+        <td class="ex-sets">Natural</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="ex-name">Prancha frontal estática (a partir do dia 3)</div>
+          <div class="ex-detail">Só se não gerar tensão na virilha. Se doer, não faz. Mantém o core ativo sem sobrecarregar.</div>
+        </td>
+        <td class="ex-sets">3x 30s</td>
+      </tr>
+    </table>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--red)"></div>
+      <div class="block-title" style="color:var(--red)">O que NÃO fazer agora</div>
+    </div>
+    <table class="ex-table">
+      <tr><td><div class="ex-name">❌ Alongamento forçado na coxa ou virilha</div><div class="ex-detail">Esticar músculo inflamado piora a lesão. Espera a fase 2.</div></td></tr>
+      <tr><td><div class="ex-name">❌ Massagem na área lesionada</div><div class="ex-detail">Nos primeiros dias aumenta a inflamação, não reduz.</div></td></tr>
+      <tr><td><div class="ex-name">❌ Qualquer treino com bola, corrida ou agachamento</div><div class="ex-detail">2 dias não é recuperação. É só o começo da inflamação.</div></td></tr>
+    </table>
+
+    <div class="signal-box">
+      <div class="signal-label">✓ Sinal de progressão</div>
+      <div class="signal-text">Dor ao caminhar diminuindo visivelmente entre o dia 1 e o dia 5. Se no dia 5 ainda doer bastante ao caminhar, extende essa fase mais 2 dias.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase-block p2" id="phase2">
+  <div class="phase-bar" onclick="togglePhase('phase2')">
+    <div class="phase-accent"></div>
+    <div class="phase-content">
+      <div class="phase-left">
+        <div class="phase-num">2</div>
+        <div class="phase-info">
+          <div class="phase-name">Mobilidade e Reativação Muscular</div>
+          <div class="phase-sub">Dias 6–12 · Sem carga · Movimento controlado</div>
+        </div>
+      </div>
+      <div class="phase-right">
+        <span class="phase-badge">Reativação</span>
+        <span class="phase-arrow">▾</span>
+      </div>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="obj-box">
+      <div class="obj-label">Objetivo</div>
+      Devolver mobilidade ao quadril e reativar os músculos sem carga. O músculo precisa aprender a contrair corretamente antes de receber peso.
+    </div>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--orange)"></div>
+      <div class="block-title" style="color:var(--orange)">Mobilidade de quadril · Todo dia · 10 min</div>
+    </div>
+    <table class="ex-table">
+      <tr>
+        <td><div class="ex-name">Posição de pombo no chão</div><div class="ex-detail">Uma perna dobrada à frente, a outra estendida atrás. Vai até onde não dói. 40–60s cada lado.</div></td>
+        <td class="ex-sets">2x 60s</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Figura-4 deitado</div><div class="ex-detail">Deitado de costas, cruza uma perna sobre o joelho da outra. Sente o glúteo e o adutor abrindo.</div></td>
+        <td class="ex-sets">2x 60s</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Borboleta sentado</div><div class="ex-detail">Pés juntos, joelhos caindo para o lado. Pressão leve com os cotovelos nos joelhos. Adutor e virilha.</div></td>
+        <td class="ex-sets">2x 60s</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Rotação interna e externa de quadril deitado</div><div class="ex-detail">Deitado, joelho dobrado 90°. Rotaciona o joelho para dentro e para fora. Devagar, sem forçar.</div></td>
+        <td class="ex-sets">2x 15 cada</td>
+      </tr>
+    </table>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--orange)"></div>
+      <div class="block-title" style="color:var(--orange)">Fortalecimento sem carga</div>
+    </div>
+    <table class="ex-table">
+      <tr>
+        <td><div class="ex-name">Hip thrust no chão — dois pés</div><div class="ex-detail">Deitado, pés apoiados, eleva o quadril. Lento, contração forte no topo. Reconstrói glúteo e protege isquiotibial e adutor.</div></td>
+        <td class="ex-sets">3x 15</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Agachamento bilateral lento</div><div class="ex-detail">Desce em 3 segundos, sobe em 2. Peso do corpo apenas. Se sentir qualquer dor, para imediatamente.</div></td>
+        <td class="ex-sets">3x 10</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Prancha frontal e lateral</div><div class="ex-detail">Core estabilizado = menos compensação muscular = menos recaída.</div></td>
+        <td class="ex-sets">3x 45s</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Caminhada em ritmo moderado</div><div class="ex-detail">20 minutos por dia. Ativa circulação e mantém o músculo trabalhando levemente.</div></td>
+        <td class="ex-sets">20 min</td>
+      </tr>
+    </table>
+
+    <div class="signal-box">
+      <div class="signal-label">✓ Sinal de progressão</div>
+      <div class="signal-text">Consegue fazer agachamento bilateral completo e hip thrust sem dor nos dois lados. Esse é o sinal para avançar à fase 3.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase-block p3" id="phase3">
+  <div class="phase-bar" onclick="togglePhase('phase3')">
+    <div class="phase-accent"></div>
+    <div class="phase-content">
+      <div class="phase-left">
+        <div class="phase-num">3</div>
+        <div class="phase-info">
+          <div class="phase-name">Fortalecimento Funcional</div>
+          <div class="phase-sub">Dias 13–21 · Carga progressiva · Sem impacto</div>
+        </div>
+      </div>
+      <div class="phase-right">
+        <span class="phase-badge">Força Real</span>
+        <span class="phase-arrow">▾</span>
+      </div>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="obj-box">
+      <div class="obj-label">Objetivo</div>
+      Reconstruir a força muscular real antes de qualquer impacto. Dor sumindo é fase 1 concluída — não é músculo recuperado. Essa fase é onde a recuperação real acontece.
+    </div>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--yellow)"></div>
+      <div class="block-title" style="color:var(--yellow)">Exercícios funcionais progressivos</div>
+    </div>
+    <table class="ex-table">
+      <tr>
+        <td><div class="ex-name">Avanço lento para frente e lateral</div><div class="ex-detail">Sem salto, sem aceleração. Cada direção com cada perna. Foco em estabilidade do joelho e controle do quadril.</div></td>
+        <td class="ex-sets">3x 10 cada</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Agachamento unilateral assistido (pistol squat)</div><div class="ex-detail">Segura uma cadeira. Agachamento numa perna só. Esse é o TESTE principal — quando sair limpo nos dois lados sem dor, está perto de voltar.</div></td>
+        <td class="ex-sets">4x 6 cada</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Hip thrust unilateral no chão</div><div class="ex-detail">Um pé apoiado, o outro estendido. Isola o lado mais fraco. Desequilíbrio entre os lados foi parte da causa da lesão.</div></td>
+        <td class="ex-sets">3x 10 cada</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Elevação de panturrilha numa perna só</div><div class="ex-detail">Estabilidade de tornozelo e panturrilha reduz a carga no quadril e nos adutores durante corrida.</div></td>
+        <td class="ex-sets">3x 15 cada</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Prancha com rotação de tronco</div><div class="ex-detail">Prancha frontal — rotaciona o tronco alternando os lados. Core que não estabiliza força o músculo a compensar — origem das suas lesões.</div></td>
+        <td class="ex-sets">3x 10 cada</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Caminhada em ritmo forte</div><div class="ex-detail">25 a 30 minutos. Aumenta progressivamente o ritmo ao longo dos dias. Prepara o músculo para a corrida.</div></td>
+        <td class="ex-sets">30 min</td>
+      </tr>
+    </table>
+
+    <div class="signal-box">
+      <div class="signal-label">✓ Sinal de progressão — TESTE OBRIGATÓRIO</div>
+      <div class="signal-text">Agachamento unilateral limpo, sem dor, nos dois lados com controle total. Não avança sem isso. Esse é o teste real que qualquer preparador físico profissional usaria.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase-block p4" id="phase4">
+  <div class="phase-bar" onclick="togglePhase('phase4')">
+    <div class="phase-accent"></div>
+    <div class="phase-content">
+      <div class="phase-left">
+        <div class="phase-num">4</div>
+        <div class="phase-info">
+          <div class="phase-name">Retorno ao Plano Global</div>
+          <div class="phase-sub">Dias 22–28 · Bola + ritmo progressivo</div>
+        </div>
+      </div>
+      <div class="phase-right">
+        <span class="phase-badge">Retorno</span>
+        <span class="phase-arrow">▾</span>
+      </div>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="obj-box">
+      <div class="obj-label">Objetivo</div>
+      Reintegrar o treino com bola e intensidade de forma progressiva. Cada dia adiciona um estímulo novo. Sprint e pliometria só voltam na semana 5.
+    </div>
+
+    <div class="block-header">
+      <div class="block-dot" style="background:var(--green)"></div>
+      <div class="block-title" style="color:var(--green)">Progressão diária</div>
+    </div>
+    <table class="ex-table">
+      <tr>
+        <td><div class="ex-name">Dias 22–23 · Só técnica</div><div class="ex-detail">Embaixadinha, controle orientado na parede, passe 1 toque. Sem corrida, sem sprint. Alta qualidade técnica, baixa intensidade física.</div></td>
+        <td class="ex-sets">60 min</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Dias 24–25 · Técnica + corrida leve</div><div class="ex-detail">Adiciona corrida contínua de 15 minutos em ritmo tranquilo (FC 65%). Continua com técnica na parede.</div></td>
+        <td class="ex-sets">75 min</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Dias 26–27 · Slalom + condução</div><div class="ex-detail">Adiciona slalom em cones em ritmo lento e condução sem olhar para a bola. Sem mudança de direção explosiva ainda.</div></td>
+        <td class="ex-sets">90 min</td>
+      </tr>
+      <tr>
+        <td><div class="ex-name">Dia 28 · Plano global — Segunda-feira normal</div><div class="ex-detail">Retoma a semana do plano global completo. Sprint e pliometria só na semana 5, quando o agachamento unilateral estiver sólido há 10 dias.</div></td>
+        <td class="ex-sets">Plano global</td>
+      </tr>
+    </table>
+
+    <div class="signal-box">
+      <div class="signal-label">✓ Verde para voltar 100%</div>
+      <div class="signal-text">Sprint e pliometria só voltam na semana 5. Agachamento unilateral sólido e sem dor por pelo menos 10 dias consecutivos é o critério real de alta.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK SUMMARY -->
+<div class="section-head">
+  <span class="sn">Resumo</span>
+  <h2>Visão das 5 semanas</h2>
+</div>
+
+<div class="week-summary">
+  <div class="ws-item w1">
+    <div class="ws-week">SEM 1</div>
+    <div class="ws-label">Gelo + Repouso</div>
+    <div class="ws-sub">Prancha leve a partir do dia 3</div>
+  </div>
+  <div class="ws-item w2">
+    <div class="ws-week">SEM 2</div>
+    <div class="ws-label">Mobilidade + Hip Thrust</div>
+    <div class="ws-sub">Agachamento bilateral</div>
+  </div>
+  <div class="ws-item w3">
+    <div class="ws-week">SEM 3</div>
+    <div class="ws-label">Força Funcional</div>
+    <div class="ws-sub">Unilateral progressivo</div>
+  </div>
+  <div class="ws-item w4">
+    <div class="ws-week">SEM 4</div>
+    <div class="ws-label">Retorno à Bola</div>
+    <div class="ws-sub">Sem explosão</div>
+  </div>
+  <div class="ws-item w5">
+    <div class="ws-week">SEM 5</div>
+    <div class="ws-label">Plano Global Completo</div>
+    <div class="ws-sub">Sprint + pliometria volta</div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="section-head">
+  <span class="sn">Permanente</span>
+  <h2>Regras para nunca repetir isso</h2>
+</div>
+
+<div class="rules-grid">
+  <div class="rule-item">
+    <div class="rule-num">01</div>
+    <div>
+      <div class="rule-title">Fortalecimento toda semana, sempre</div>
+      <div class="rule-desc">Hip thrust, agachamento unilateral e prancha não são opcionais. Estão no plano global às terças — nunca pula esses exercícios. Músculo fraco é lesão esperando acontecer.</div>
+    </div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-num">02</div>
+    <div>
+      <div class="rule-title">Dor passando ≠ músculo recuperado</div>
+      <div class="rule-desc">O teste real é o agachamento unilateral limpo nos dois lados. Dor sumindo é fase 1 concluída. Força muscular real leva semanas.</div>
+    </div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-num">03</div>
+    <div>
+      <div class="rule-title">Jogo após treino pesado exige 8h de sono</div>
+      <div class="rule-desc">Treino intenso no dia anterior + sono ruim + jogo = lesão previsível. Se não dormiu bem, reduz intensidade. Isso já está no plano de sono — aplica.</div>
+    </div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-num">04</div>
+    <div>
+      <div class="rule-title">Nunca pula dias de força para compensar com técnica</div>
+      <div class="rule-desc">Treino inconsistente com carga irregular é mais perigoso que qualquer intensidade contínua. Consistência protege, irregularidade lesiona.</div>
+    </div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-num">05</div>
+    <div>
+      <div class="rule-title">Aquece sempre antes de treino e jogo</div>
+      <div class="rule-desc">5 minutos de mobilidade de quadril + agachamento lento antes de qualquer sessão. Músculo frio em esforço explosivo foi o mecanismo exato das suas duas lesões.</div>
+    </div>
+  </div>
+  <div class="rule-item">
+    <div class="rule-num">06</div>
+    <div>
+      <div class="rule-title">Nunca aumenta volume mais de 20% por semana</div>
+      <div class="rule-desc">Regra universal dos preparadores europeus. Quem vai de 3 para 6 sessões numa semana está convocando lesão. Construa devagar — clube não quer jogador lesionado.</div>
+    </div>
+  </div>
+</div>
+
+<div class="big-quote">
+  <div class="bq-mark">"</div>
+  <div class="bq-text">Atrasar 10 dias agora é melhor que atrasar 2 meses por forçar antes da hora. O corpo cresce durante o repouso, não durante o treino.</div>
+  <div class="bq-source">— PROTOCOLO DE RECUPERAÇÃO · LP · LATERAL DIREITO</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <span>PLANO DE RECUPERAÇÃO · LP · LATERAL DIREITO</span>
+  <span>LESÃO RECORRENTE · COXA DIREITA + VIRILHA ESQUERDA</span>
+  <span>5 SEMANAS · 4 FASES</span>
+</div>
+
+<script>
+function togglePhase(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function openPhase(id) {
+  const el = document.getElementById(id);
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[SW] Registrado:', reg.scope))
+      .catch(err => console.warn('[SW] Falha:', err));
+  });
+}
+</script>
+</body>
+</html>
